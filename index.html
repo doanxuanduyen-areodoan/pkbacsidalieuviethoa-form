@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tạo phiếu đơn hàng</title>
+<title>Tạo phiếu đơn thuốc</title>
 <style>
 :root{--bg:#fff;--card:#fff;--ink:#14231f;--mute:#5d716b;--line:#d5e0dc;--accent:#0f7a63;--soft:#e2f1ec;--danger:#b3412f}
 *{box-sizing:border-box}
@@ -69,7 +69,7 @@ th:nth-child(1){width:12%}th:nth-child(3){width:18%}
 </head>
 <body data-view="form">
 <div class="wrap">
-  <h1>Tạo phiếu đơn hàng</h1>
+  <h1>Tạo phiếu đơn thuốc</h1>
   <p class="sub">Nhập thông tin, xem trước, rồi tải ảnh về máy.</p>
   <div class="tabs">
     <button type="button" data-tab="form" aria-pressed="true">Nhập liệu</button>
@@ -89,15 +89,14 @@ th:nth-child(1){width:12%}th:nth-child(3){width:18%}
         <div class="row"><input id="time" type="datetime-local"><button type="button" id="now">Bây giờ</button></div></div>
       <div id="items"></div>
       <button type="button" class="add" id="add">+ Thêm sản phẩm</button>
-      <div class="field gap"><label for="ship">Ghi chú giao hàng</label><input id="ship" placeholder="VD: Giao giờ hành chính"></div>
       <div class="actions">
-        <button type="button" class="primary" data-act="png">Xuất ảnh đơn hàng</button>
+        <button type="button" class="primary" data-act="png">Xuất ảnh đơn thuốc</button>
       </div>
     </form>
     <section class="card" id="previewCard" aria-label="Xem trước">
       <div class="paper">
         <div class="shop"><img id="shopLogo" alt="Logo" hidden><div class="logobox" id="logoBox">LOGO</div><b id="shopName"></b><span id="shopAddress"></span><span id="shopPhone"></span></div>
-        <h2>PHIẾU ĐƠN HÀNG</h2>
+        <h2>PHIẾU đơn thuốc</h2>
         <p class="sec">Thông tin khách hàng</p>
         <p>Họ tên: <span id="vName"></span></p>
         <p>Số điện thoại: <span id="vPhone"></span></p>
@@ -109,7 +108,7 @@ th:nth-child(1){width:12%}th:nth-child(3){width:18%}
         <p class="thanks">Xin cảm ơn quý khách, hẹn gặp lại!</p>
       </div>
       <div class="actions">
-        <button type="button" class="primary" data-act="png">Xuất ảnh đơn hàng</button>
+        <button type="button" class="primary" data-act="png">Xuất ảnh đơn thuốc</button>
       </div>
     </section>
   </div>
@@ -124,7 +123,6 @@ const SHOP = {
   phone: "SĐT: 0364069243"        // Số điện thoại
 };
 const LOGO = "./logo.jpg"; // Logo của bạn: "logo.png" (khi đã đưa lên hosting) hoặc chuỗi "data:image/png;base64,..."
-const NOTE = "Phiếu đặt hàng, không phải đơn thuốc hay hóa đơn tài chính.";
 
 const $ = id => document.getElementById(id);
 const code = "DH" + Date.now();
@@ -163,7 +161,6 @@ function data(){
     name: $("fullname").value.trim(),
     dob: $("dob").value.split("-").reverse().join("/"),
     gender: $("gender").value,
-    ship: $("ship").value.trim(),
     phone: $("phone").value.trim(),
     time: fmtTime($("time").value),
     items: [...$("items").querySelectorAll(".item:not(.out)")].map(e => ({
@@ -240,7 +237,7 @@ function draw(){
   const info = [["Họ tên",d.name],["Số điện thoại",d.phone],["Ngày sinh",d.dob],["Giới tính",d.gender]]
     .flatMap(([k,v]) => wrap(k+": "+v, 980));
   const receiptTime = wrap("Thời gian: "+d.time, 980);
-  const H = 900 + lh + (info.length+ship.length+receiptTime.length)*46 + rows.reduce((s,r) => s + r.lines.length*40 + 24, 0);
+  const H = 900 + lh + (info.length+receiptTime.length)*46 + rows.reduce((s,r) => s + r.lines.length*40 + 24, 0);
   cv.width = W; cv.height = H;
   x.fillStyle = "#fff"; x.fillRect(0,0,W,H);
   x.fillStyle = x.strokeStyle = "#000"; x.textBaseline = "middle";
@@ -255,7 +252,7 @@ function draw(){
   font(52,1); wrap(SHOP.name,980).forEach(l => { text(l,W/2,y); y+=58; });
   font(30); [SHOP.address,SHOP.phone].forEach(v => wrap(v,980).forEach(l => { text(l,W/2,y); y+=40; }));
   x.fillRect(50,y,980,3); y+=60;
-  font(48,1); text("PHIẾU ĐƠN HÀNG",W/2,y); y+=55;
+  font(48,1); text("PHIẾU đơn thuốc",W/2,y); y+=55;
   y += 15;
   const section = t => { font(34,1); text(t,50,y,"left"); x.fillRect(50,y+24,980,2); y+=65; font(32); };
   const para = lines => lines.forEach(l => { text(l,50,y,"left"); y+=46; });
@@ -275,9 +272,8 @@ function draw(){
   };
   row(70,[["STT"],["Tên sản phẩm, hàm lượng"],["Số lượng"]],true);
   rows.forEach(r => row(r.lines.length*40+24, [[r.i+1],r.lines,[r.qty]]));
-  y+=45; font(32); para(ship);
-  y+=75; font(28); text(NOTE,W/2,y);
-  y+=60; font(34,1); text("Xin cảm ơn quý khách, hẹn gặp lại!",W/2,y);
+  y+=45; font(32); para(receiptTime);
+  y+=30; font(34,1); text("Xin cảm ơn quý khách, hẹn gặp lại!",W/2,y);
   return cv;
 }
 
