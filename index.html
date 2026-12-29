@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tạo phiếu đơn thuốc</title>
+<title>Tạo đơn thuốc</title>
 <style>
 :root{--bg:#fff;--card:#fff;--ink:#14231f;--mute:#5d716b;--line:#d5e0dc;--accent:#0f7a63;--soft:#e2f1ec;--danger:#b3412f}
 *{box-sizing:border-box}
@@ -69,7 +69,7 @@ th:nth-child(1){width:12%}th:nth-child(3){width:18%}
 </head>
 <body data-view="form">
 <div class="wrap">
-  <h1>Tạo phiếu đơn thuốc</h1>
+  <h1>Tạo đơn thuốc</h1>
   <p class="sub">Nhập thông tin, xem trước, rồi tải ảnh về máy.</p>
   <div class="tabs">
     <button type="button" data-tab="form" aria-pressed="true">Nhập liệu</button>
@@ -96,7 +96,7 @@ th:nth-child(1){width:12%}th:nth-child(3){width:18%}
     <section class="card" id="previewCard" aria-label="Xem trước">
       <div class="paper">
         <div class="shop"><img id="shopLogo" alt="Logo" hidden><div class="logobox" id="logoBox">LOGO</div><b id="shopName"></b><span id="shopAddress"></span><span id="shopPhone"></span></div>
-        <h2>PHIẾU đơn thuốc</h2>
+        <h2>Đơn Thuốc</h2>
         <p class="sec">Thông tin khách hàng</p>
         <p>Họ tên: <span id="vName"></span></p>
         <p>Số điện thoại: <span id="vPhone"></span></p>
@@ -252,7 +252,7 @@ function draw(){
   font(52,1); wrap(SHOP.name,980).forEach(l => { text(l,W/2,y); y+=58; });
   font(30); [SHOP.address,SHOP.phone].forEach(v => wrap(v,980).forEach(l => { text(l,W/2,y); y+=40; }));
   x.fillRect(50,y,980,3); y+=60;
-  font(48,1); text("PHIẾU đơn thuốc",W/2,y); y+=55;
+  font(48,1); text("Đơn Thuốc",W/2,y); y+=55;
   y += 15;
   const section = t => { font(34,1); text(t,50,y,"left"); x.fillRect(50,y+24,980,2); y+=65; font(32); };
   const para = lines => lines.forEach(l => { text(l,50,y,"left"); y+=46; });
