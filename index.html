@@ -93,7 +93,7 @@ tbody tr:nth-child(even) td{background:#f6f8f7}
   <p>Thuốc điều trị:</p>
   <table><thead><tr><th>STT</th><th>Tên thuốc, hàm lượng / dạng thuốc</th><th>Liều dùng, đường dùng, cách dùng</th><th>Số lượng</th></tr></thead><tbody id="rows"></tbody></table>
   <p>Thời gian: <span id="vTime"></span></p>
-  <div class="sign"><b>Bác sỹ/Y sỹ khám bệnh</b><i>(Ký, ghi rõ họ tên)</i><b class="doctor"></b></div>
+  <div class="sign"><b>Bác sĩ/Y sĩ khám bệnh</b><i>(Ký, ghi rõ họ tên)</i><b class="doctor"></b></div>
   <p class="thanks">Xin cảm ơn quý khách, hẹn gặp lại!</p>
  </div>
  <button type="button" class="primary" data-act>Xuất ảnh đơn thuốc</button>
@@ -118,7 +118,6 @@ Vitamin A 5000IU|viên
 Vitamin E 400 IU|viên
 Vitamin D 100.000 IU|ống
 Magne-B6 Corbière Sanofi|viên
-Vitamiin E 400.000 IU|viên
 Omega-3 1000 IU|viên
 Vitamin C 500mg|viên
 Augmentin 500mg|viên
@@ -136,11 +135,15 @@ ALPHA CHYMOTRYSINE|viên
 FAZINCOL (KẼM 10MG)|viên
 BIOTIN 5MG|viên
 MEDROL 16MG|viên
-VITAMIN PP 500MG|viên
+Vitamin PP 500mg|viên
 BILAXTEN 20mg|viên
 VIVACE|
 Desloratadine 5mg|viên
-LEVOFLOXACIN 500MG|viên`.split("\n").map(line => { const [name, unit] = line.split("|"); return { name, unit }; });
+LEVOFLOXACIN 500MG|viên
+Folacid - acid folic 5mg|viên
+L-cystine 500mg|viên
+Thuốc Alpha Chymotrypsine Choay Sanofi|viên
+Thuốc Tavanic 500mg Sanofi (Levofloxacin 500mg)|viên`.split("\n").map(line => { const [name, unit] = line.split("|"); return { name, unit }; });
 const UNITS = ["", "viên", "ống", "tuýp", "gói", "chai", "hộp"];
 
 const $ = id => document.getElementById(id);
@@ -321,7 +324,7 @@ function draw(){
   y+=72; font(32); time.forEach(l => { text(l,1024,y,"right"); y+=52; });
   y+=30;
   const sign = (line,style) => { x.font = `${style} 32px "Times New Roman", Tinos, serif`; text(line,814,y,"center"); y+=44; };
-  sign("Bác sỹ/Y sỹ khám bệnh","bold");
+  sign("Bác sĩ/Y sĩ khám bệnh","bold");
   sign("(Ký, ghi rõ họ tên)","italic");
   y+=60;
   sign(DOCTOR,"bold");
